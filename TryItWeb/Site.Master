@@ -1,0 +1,24 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="TryItWeb.SiteMaster" %>
+<!DOCTYPE html>
+<html>
+<head runat="server">
+    <title>Web Service Explorer</title>
+    <link rel="stylesheet" type="text/css" href="~/Content/Site.css" runat="server" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <div class="nav-bar">
+            <a href="~/Default.aspx" runat="server">Home</a>
+            <a href="~/TryItWsOperations.aspx" runat="server">Service 9: WS Operations</a>
+            <a href="~/TryItWsHash.aspx" runat="server">Service 10: WS Hash</a>
+            <a href="~/TryItWsdlVerify.aspx" runat="server">WSDL Verify</a>
+            <a href="~/TryItRegistry.aspx" runat="server">Registry</a>
+            <a href="~/TryItLocal.aspx" runat="server">Local Components</a>
+        </div>
+        <div class="page-content">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </div>
+    </form>
+</body>
+</html>

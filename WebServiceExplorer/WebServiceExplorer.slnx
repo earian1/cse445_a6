@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="../RestServices/RestServices.csproj" Id="58603115-d90d-4fc6-9292-7c9b6434b724" />
+  <Project Path="../TryItWeb/TryItWeb.csproj" Id="c2f4dc9b-b9dc-42ef-b4b7-122df5ec562b">
+    <BuildDependency Project="SoapServices/SoapServices.csproj" />
+  </Project>
+  <Project Path="HashLib/HashLib.csproj" Id="bc555e4c-e334-44a0-a10c-9d9dd1b079b3" />
+  <Project Path="SoapServices/SoapServices.csproj" Id="36fd9b2c-2ff7-41a6-8e9d-9a90fdf57c62" />
+  <Project Path="WsdlParser/WsdlParser.csproj" Id="9ace6514-6e7b-4d13-b467-0950d60f095f" />
+</Solution>

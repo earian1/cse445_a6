@@ -1,0 +1,1 @@
+<%@ ServiceHost Language="C#" Debug="true" Service="RestServices.WsOperationsService" CodeBehind="WsOperations.svc.cs" Factory="System.ServiceModel.Activation.WebServiceHostFactory" %>

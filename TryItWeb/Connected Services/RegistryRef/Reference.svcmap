@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="b6c1e337-d025-4cad-bafb-d223422de201" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:60874/WsdlRegistry.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="WsdlRegistry.xsd" MetadataType="Schema" ID="ff2424d5-4ebb-4e28-a1d6-5726c0dc6e37" SourceId="1" SourceUrl="http://localhost:60874/WsdlRegistry.svc?xsd=xsd2" />
+    <MetadataFile FileName="WsdlRegistry1.xsd" MetadataType="Schema" ID="d45a5f16-c5ad-444c-8b2f-1b2e68ee9418" SourceId="1" SourceUrl="http://localhost:60874/WsdlRegistry.svc?xsd=xsd0" />
+    <MetadataFile FileName="WsdlRegistry.disco" MetadataType="Disco" ID="3c655c4e-83e8-415c-b673-40588f8f3939" SourceId="1" SourceUrl="http://localhost:60874/WsdlRegistry.svc?disco" />
+    <MetadataFile FileName="WsdlRegistry.wsdl" MetadataType="Wsdl" ID="cf15cefe-3fec-405e-b5c9-1b26d8869148" SourceId="1" SourceUrl="http://localhost:60874/WsdlRegistry.svc?wsdl" />
+    <MetadataFile FileName="WsdlRegistry2.xsd" MetadataType="Schema" ID="6b301193-39ca-44f4-810d-d12cc9119bf9" SourceId="1" SourceUrl="http://localhost:60874/WsdlRegistry.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

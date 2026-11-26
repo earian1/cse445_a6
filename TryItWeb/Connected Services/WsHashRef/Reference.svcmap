@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" ID="e01ee374-cdb8-4511-b10e-e20ebac19170" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost:60874/WsHashService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="WsHashService.wsdl" MetadataType="Wsdl" ID="82a1201b-7835-4a15-bc9e-fbcaa1fec85c" SourceId="1" SourceUrl="http://localhost:60874/WsHashService.svc?wsdl" />
+    <MetadataFile FileName="WsHashService.xsd" MetadataType="Schema" ID="26af08d3-6535-4560-8dc0-bcaf2e2a2ec5" SourceId="1" SourceUrl="http://localhost:60874/WsHashService.svc?xsd=xsd0" />
+    <MetadataFile FileName="WsHashService.disco" MetadataType="Disco" ID="fb272ae6-5cc1-4a7b-a334-d6180f4ede48" SourceId="1" SourceUrl="http://localhost:60874/WsHashService.svc?disco" />
+    <MetadataFile FileName="WsHashService1.xsd" MetadataType="Schema" ID="9ddb7b12-8e33-408b-aa2f-4c8fe95be3a0" SourceId="1" SourceUrl="http://localhost:60874/WsHashService.svc?xsd=xsd1" />
+    <MetadataFile FileName="WsHashService2.xsd" MetadataType="Schema" ID="0c2760e2-68a1-4640-8bb4-b35d153d9a45" SourceId="1" SourceUrl="http://localhost:60874/WsHashService.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
