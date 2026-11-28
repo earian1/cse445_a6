@@ -4,9 +4,10 @@ namespace TryItWeb
 {
     public partial class Default : System.Web.UI.Page
     {
-        // Runs when the home page loads (object sender, EventArgs e), returns void; the page content is static.
+        // Shows the access-denied message when the query string has denied=1 (object sender, EventArgs e), returns void.
         protected void Page_Load(object sender, EventArgs e)
         {
+            DeniedPanel.Visible = Request.QueryString["denied"] == "1";
         }
     }
 }

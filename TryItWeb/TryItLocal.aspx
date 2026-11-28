@@ -95,4 +95,35 @@
         <asp:Label ID="StateErrorLabel" runat="server" CssClass="error" />
     </div>
 
+    <div class="op-section">
+        <h2>Local Component 5: Access control and password hashing (HashLib + Member.xml)</h2>
+        <p>
+            AccessControl.cs stores members in App_Data/Member.xml and staff in App_Data/Staff.xml. Only a random salt and the
+            PasswordHasher hash are saved, never the password itself. Login.aspx uses the same class with Forms authentication.
+        </p>
+        <div class="op-meta">
+            <div><span class="label">Signature:</span> string AccessControl.AddMember(string username, string password)</div>
+            <div><span class="label">Signature:</span> bool AccessControl.ValidateMember(string username, string password)</div>
+            <div><span class="label">Signature:</span> string[] AccessControl.GetMemberRecord(string username)</div>
+        </div>
+        <div class="op-field">
+            <label for="<%= AcUsernameInput.ClientID %>">Username (3-20 letters, digits or underscores)</label>
+            <asp:TextBox ID="AcUsernameInput" runat="server" CssClass="text-input" placeholder="e.g. test_member" />
+        </div>
+        <div class="op-field">
+            <label for="<%= AcPasswordInput.ClientID %>">Password (at least 6 characters)</label>
+            <asp:TextBox ID="AcPasswordInput" runat="server" CssClass="text-input" TextMode="Password" />
+        </div>
+        <asp:Button ID="AddMemberButton" runat="server" Text="Add test member" CssClass="invoke-button" OnClick="AddMemberButton_Click" />
+        <asp:Button ID="ValidateMemberButton" runat="server" Text="Validate member" CssClass="invoke-button" OnClick="ValidateMemberButton_Click" />
+        <asp:Button ID="ShowRecordButton" runat="server" Text="Show stored record" CssClass="invoke-button" OnClick="ShowRecordButton_Click" />
+        <table class="result-table">
+            <tr><th>Add result</th><td><asp:Label ID="AddMemberLabel" runat="server" Text="-" /></td></tr>
+            <tr><th>Validate result</th><td><asp:Label ID="ValidateMemberLabel" runat="server" Text="-" /></td></tr>
+            <tr><th>Stored salt (Member.xml)</th><td><asp:Label ID="StoredSaltLabel" runat="server" Text="-" /></td></tr>
+            <tr><th>Stored hash (Member.xml)</th><td><asp:Label ID="StoredHashLabel" runat="server" Text="-" /></td></tr>
+        </table>
+        <asp:Label ID="AccessErrorLabel" runat="server" CssClass="error" />
+    </div>
+
 </asp:Content>

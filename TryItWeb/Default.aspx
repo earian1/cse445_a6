@@ -6,6 +6,10 @@
             <p>Track any WSDL service: preview its operations, save snapshots, and see what changed.</p>
         </div>
 
+        <asp:Panel ID="DeniedPanel" runat="server" CssClass="op-section" Visible="false">
+            <span class="error">You are signed in, but your account does not have access to that page.</span>
+        </asp:Panel>
+
         <div class="home-buttons">
             <button type="button" class="big-button" onclick="location.href='<%= ResolveUrl("~/Member.aspx") %>'">Member page</button>
             <button type="button" class="big-button" onclick="location.href='<%= ResolveUrl("~/Staff.aspx") %>'">Staff page</button>
@@ -18,6 +22,16 @@
                 preview its operations, then save it to the registry, which keeps timestamped snapshots.
                 Refreshing a saved service reports which operations were added, removed, or changed.
             </p>
+        </div>
+
+        <div class="op-section">
+            <h2>Accounts and sign-up</h2>
+            <ul>
+                <li>The Member page needs a login. New users click <a href="~/SignUp.aspx" runat="server">Sign up</a> to create a member account; a captcha is required when signing up.</li>
+                <li>Staff access is given by the administrator, who adds staff accounts on the Staff page or in App_Data/Staff.xml.</li>
+                <li>A visitor who is not logged in is sent to the Login page, and a logged-in user never sees the Login page.</li>
+                <li>Grader test staff account: username <span class="code-text">TA</span>, password <span class="code-text">Cse445!</span> (select Staff on the <a href="~/Login.aspx" runat="server">Login</a> page).</li>
+            </ul>
         </div>
 
         <div class="op-section">
@@ -35,6 +49,14 @@
                     then Verify with <span class="code-text">Secret123!</span> (True) and <span class="code-text">secret123!</span> (False).</li>
                 <li><a href="~/TryItLocal.aspx" runat="server">TryItLocal</a> Global.asax: click Refresh; Total visits increases when the page
                     is opened in a new private window or another browser (a new session).</li>
+                <li>Staff: click Staff page, log in as <span class="code-text">TA</span> / <span class="code-text">Cse445!</span> with Staff selected,
+                    add a staff account, and see the member list.</li>
+                <li>Member: use the <a href="~/SignUp.aspx" runat="server">Sign up</a> link, solve the captcha, then log in with Member selected
+                    and open Member page.</li>
+                <li>Access control: log in as a member and open <a href="~/Staff.aspx" runat="server">Staff page</a> directly; you are sent to
+                    Default with an access message.</li>
+                <li>Hashing is visible: <a href="~/TryItLocal.aspx" runat="server">TryItLocal</a> section 5, add test member
+                    <span class="code-text">test_member</span> / <span class="code-text">secret1</span>, then click Show stored record to see the salt and hash.</li>
             </ul>
         </div>
 
@@ -59,134 +81,71 @@
                         <td>GetWsOperations</td>
                         <td>string wsdlUrl</td>
                         <td>string[]</td>
-                        <td>Returns one display line per operation of a WSDL.</td>
+                        <td>Lists the operations of a WSDL as display lines.</td>
                         <td><a class="tryit-link" href="~/TryItWsOperations.aspx" runat="server">TryIt</a></td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
-                        <td>SOAP (WSDL) service (WsHashOperations)</td>
+                        <td>SOAP (WSDL) service (WsHashService)</td>
                         <td>WsHashOperations</td>
                         <td>string wsdlUrl</td>
                         <td>Dictionary&lt;string,string&gt;</td>
-                        <td>Maps each operation name to "return type, parameter types".</td>
+                        <td>Maps each WSDL operation to its return and parameter types.</td>
                         <td><a class="tryit-link" href="~/TryItWsHash.aspx" runat="server">TryIt</a></td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
                         <td>SOAP (WSDL) service (WsdlRegistry)</td>
-                        <td>AddService</td>
-                        <td>string wsdlUrl</td>
-                        <td>string</td>
-                        <td>Saves a WSDL link with its first timestamped snapshot in the XML registry file.</td>
-                        <td><a class="tryit-link" href="~/TryItRegistry.aspx" runat="server">TryIt</a></td>
-                    </tr>
-                    <tr>
-                        <td>Aaron Shih</td>
-                        <td>SOAP (WSDL) service (WsdlRegistry)</td>
-                        <td>ListServices</td>
-                        <td>none</td>
-                        <td>string[]</td>
-                        <td>Lists every WSDL link saved in the XML registry file.</td>
-                        <td><a class="tryit-link" href="~/TryItRegistry.aspx" runat="server">TryIt</a></td>
-                    </tr>
-                    <tr>
-                        <td>Aaron Shih</td>
-                        <td>SOAP (WSDL) service (WsdlRegistry)</td>
-                        <td>GetHistory</td>
-                        <td>string wsdlUrl</td>
-                        <td>string[]</td>
-                        <td>Returns the timestamped snapshots of a saved WSDL and the changes in each.</td>
-                        <td><a class="tryit-link" href="~/TryItRegistry.aspx" runat="server">TryIt</a></td>
-                    </tr>
-                    <tr>
-                        <td>Aaron Shih</td>
-                        <td>SOAP (WSDL) service (WsdlRegistry)</td>
-                        <td>SearchByOperation</td>
-                        <td>string keyword</td>
-                        <td>string[]</td>
-                        <td>Finds saved WSDLs that have an operation matching the keyword.</td>
-                        <td><a class="tryit-link" href="~/TryItRegistry.aspx" runat="server">TryIt</a></td>
-                    </tr>
-                    <tr>
-                        <td>Aaron Shih</td>
-                        <td>SOAP (WSDL) service (WsdlRegistry)</td>
-                        <td>RefreshService</td>
-                        <td>string wsdlUrl</td>
-                        <td>string</td>
-                        <td>Re-reads a saved WSDL, stores a new snapshot, and reports added, removed, or changed operations.</td>
-                        <td><a class="tryit-link" href="~/TryItRegistry.aspx" runat="server">TryIt</a></td>
-                    </tr>
-                    <tr>
-                        <td>Aaron Shih</td>
-                        <td>SOAP (WSDL) service (WsdlRegistry)</td>
-                        <td>RemoveService</td>
-                        <td>string wsdlUrl</td>
-                        <td>bool</td>
-                        <td>Deletes a saved WSDL and its snapshots from the XML registry file; returns false if it was not found.</td>
+                        <td>AddService / ListServices / GetHistory / SearchByOperation / RefreshService / RemoveService</td>
+                        <td>string wsdlUrl / none / string wsdlUrl / string keyword / string wsdlUrl / string wsdlUrl</td>
+                        <td>string / string[] / string[] / string[] / string / bool</td>
+                        <td>Saves WSDL links with timestamped snapshots and reports operation changes.</td>
                         <td><a class="tryit-link" href="~/TryItRegistry.aspx" runat="server">TryIt</a></td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
                         <td>DLL class library (HashLib PasswordHasher)</td>
-                        <td>GenerateSalt</td>
-                        <td>none</td>
-                        <td>string</td>
-                        <td>Creates a random 16-byte salt and returns it as Base64.</td>
+                        <td>GenerateSalt / HashPassword / VerifyPassword</td>
+                        <td>none / string password, string salt / string password, string salt, string storedHash</td>
+                        <td>string / string / bool</td>
+                        <td>Creates salts and hashes and verifies passwords with PBKDF2-SHA256.</td>
                         <td><a class="tryit-link" href="~/TryItLocal.aspx" runat="server">TryIt</a></td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
-                        <td>DLL class library (HashLib PasswordHasher)</td>
-                        <td>HashPassword</td>
-                        <td>string password, string salt</td>
-                        <td>string</td>
-                        <td>Hashes a password with PBKDF2-SHA256 and returns the hash as Base64.</td>
-                        <td><a class="tryit-link" href="~/TryItLocal.aspx" runat="server">TryIt</a></td>
-                    </tr>
-                    <tr>
-                        <td>Aaron Shih</td>
-                        <td>DLL class library (HashLib PasswordHasher)</td>
-                        <td>VerifyPassword</td>
-                        <td>string password, string salt, string storedHash</td>
-                        <td>bool</td>
-                        <td>Checks a password against a stored hash in constant time.</td>
-                        <td><a class="tryit-link" href="~/TryItLocal.aspx" runat="server">TryIt</a></td>
-                    </tr>
-                    <tr>
-                        <td>Aaron Shih</td>
-                        <td>Global.asax event handler</td>
-                        <td>Application_Start</td>
+                        <td>Global.asax event handlers</td>
+                        <td>Application_Start / Session_Start / Session_End / Application_Error / Application_AuthenticateRequest</td>
                         <td>object sender, EventArgs e</td>
                         <td>void</td>
-                        <td>Records the start time and sets the visit and active-session counters to 0.</td>
+                        <td>Counts visits and sessions, records errors, and sets the role principal.</td>
                         <td><a class="tryit-link" href="~/TryItLocal.aspx" runat="server">TryIt</a></td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
-                        <td>Global.asax event handler</td>
-                        <td>Session_Start</td>
-                        <td>object sender, EventArgs e</td>
-                        <td>void</td>
-                        <td>Counts a visit and adds one active session.</td>
+                        <td>Local class (AccessControl.cs)</td>
+                        <td>AddMember / AddStaff / EnsureFiles</td>
+                        <td>string username, string password / string username, string password / none</td>
+                        <td>string / string / void</td>
+                        <td>Adds hashed accounts to Member.xml or Staff.xml and creates the files.</td>
                         <td><a class="tryit-link" href="~/TryItLocal.aspx" runat="server">TryIt</a></td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
-                        <td>Global.asax event handler</td>
-                        <td>Session_End</td>
-                        <td>object sender, EventArgs e</td>
-                        <td>void</td>
-                        <td>Removes one active session when a session ends.</td>
+                        <td>Local class (AccessControl.cs)</td>
+                        <td>ValidateMember / ValidateStaff / ListMembers / ListStaff / GetMemberRecord</td>
+                        <td>string username, string password / string username, string password / none / none / string username</td>
+                        <td>bool / bool / string[] / string[] / string[]</td>
+                        <td>Checks logins, lists usernames, and returns a member's salt and hash.</td>
                         <td><a class="tryit-link" href="~/TryItLocal.aspx" runat="server">TryIt</a></td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
-                        <td>Global.asax event handler</td>
-                        <td>Application_Error</td>
-                        <td>object sender, EventArgs e</td>
-                        <td>void</td>
-                        <td>Records the last unhandled error.</td>
-                        <td><a class="tryit-link" href="~/TryItLocal.aspx" runat="server">TryIt</a></td>
+                        <td>ASPX page, Forms Security login (Login.aspx)</td>
+                        <td>Log in</td>
+                        <td>string username, string password, role (Member or Staff)</td>
+                        <td>redirect</td>
+                        <td>Checks the login and redirects to the requested or role page.</td>
+                        <td><a class="tryit-link" href="~/Login.aspx" runat="server">TryIt</a></td>
                     </tr>
                     <tr>
                         <td>Efaz Arian</td>
@@ -253,44 +212,62 @@
                     <tr>
                         <td>Aaron Shih</td>
                         <td>Default.aspx, public ASPX page</td>
-                        <td>Home page with the app description, test inputs, Service Directory, and this summary table.</td>
+                        <td>Home page with description, test steps, directory and summary.</td>
                         <td>Site.Master, Content/Site.css, ~/ relative links</td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
                         <td>Deployed services (WebStrar)</td>
                         <td>Base URL: <span class="code-text">http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website83/</span></td>
-                        <td>Page1 = RestServices, Page2 = SoapServices</td>
+                        <td>Page0 = TryItWeb application (Default page: http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website83/Page0/Default.aspx), Page1 = RestServices, Page2 = SoapServices, Page3 = WsdlVerification service (Efaz Arian)</td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
                         <td>TryItWsOperations.aspx, REST service</td>
-                        <td>WsOperations.GetWsOperations lists the operations of a WSDL as display lines.</td>
-                        <td>WCF webHttp endpoint, [WebGet] with JSON response, WsdlParser.dll (HttpWebRequest, XDocument)</td>
+                        <td>GetWsOperations lists the operations of a WSDL.</td>
+                        <td>WCF webHttp, [WebGet] JSON, WsdlParser.dll</td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
                         <td>TryItWsHash.aspx, SOAP (WSDL) service</td>
-                        <td>WsHashOperations returns a dictionary of operation name to "return type, parameter types".</td>
+                        <td>WsHashOperations maps operations to return and parameter types.</td>
                         <td>WCF basicHttpBinding, Dictionary&lt;string,string&gt;, WsdlParser.dll</td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
                         <td>TryItRegistry.aspx, SOAP (WSDL) service</td>
-                        <td>WsdlRegistry (AddService, ListServices, GetHistory, SearchByOperation, RefreshService, RemoveService) saves WSDL links with timestamped snapshots and reports added, removed, or changed operations.</td>
-                        <td>WCF basicHttpBinding, XDocument, App_Data/registry.xml, WsdlParser.dll, FaultException</td>
+                        <td>WsdlRegistry stores WSDL snapshots and reports operation changes.</td>
+                        <td>WCF basicHttpBinding, XDocument, App_Data/registry.xml, WsdlParser.dll</td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
                         <td>TryItLocal.aspx, DLL class library</td>
-                        <td>HashLib PasswordHasher (GenerateSalt, HashPassword, VerifyPassword) hashes and verifies passwords.</td>
-                        <td>RNGCryptoServiceProvider, Rfc2898DeriveBytes (PBKDF2-SHA256, 10000 iterations), Convert.ToBase64String</td>
+                        <td>HashLib PasswordHasher hashes and verifies passwords.</td>
+                        <td>RNGCryptoServiceProvider, Rfc2898DeriveBytes (PBKDF2-SHA256, 10000 iterations)</td>
                     </tr>
                     <tr>
                         <td>Aaron Shih</td>
                         <td>TryItLocal.aspx, Global.asax event handlers</td>
-                        <td>Application_Start, Session_Start, Session_End, Application_Error count visits and active sessions and record the last error.</td>
-                        <td>HttpApplicationState (Application.Lock/UnLock), InProc session state, Server.GetLastError</td>
+                        <td>Counts visits and sessions, records errors; Application_AuthenticateRequest builds the role principal.</td>
+                        <td>Application.Lock/UnLock, InProc session, Server.GetLastError, GenericPrincipal</td>
+                    </tr>
+                    <tr>
+                        <td>Aaron Shih</td>
+                        <td>Login.aspx, ASPX page with Forms Security login redirection</td>
+                        <td>Logs in members or staff and redirects to the requested page.</td>
+                        <td>Forms authentication and location rules in Web.config, FormsAuthenticationTicket</td>
+                    </tr>
+                    <tr>
+                        <td>Aaron Shih</td>
+                        <td>AccessControl.cs, access-control component</td>
+                        <td>Stores members and staff with hashed passwords in XML files.</td>
+                        <td>XDocument, App_Data/Member.xml and Staff.xml, HashLib PasswordHasher</td>
+                    </tr>
+                    <tr>
+                        <td>Aaron Shih</td>
+                        <td>Staff.aspx, ASPX page restricted to the Staff role</td>
+                        <td>Lists member and staff accounts and adds staff accounts.</td>
+                        <td>BulletedList, AccessControl ListMembers / ListStaff / AddStaff</td>
                     </tr>
                     <tr>
                         <td>Efaz Arian</td>

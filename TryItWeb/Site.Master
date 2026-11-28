@@ -15,6 +15,13 @@
             <a href="~/TryItWsdlVerify.aspx" runat="server">WSDL Verify</a>
             <a href="~/TryItRegistry.aspx" runat="server">Registry</a>
             <a href="~/TryItLocal.aspx" runat="server">Local Components</a>
+            <asp:PlaceHolder ID="AnonymousPanel" runat="server">
+                <a href="~/Login.aspx" runat="server">Log in</a>
+            </asp:PlaceHolder>
+            <asp:PlaceHolder ID="SignedInPanel" runat="server" Visible="false">
+                <span style="color: #ffffff; margin-right: 20px;"><asp:Literal ID="SignedInLiteral" runat="server" /></span>
+                <asp:LinkButton ID="LogoutButton" runat="server" Text="Log out" CausesValidation="false" OnClick="LogoutButton_Click" />
+            </asp:PlaceHolder>
         </div>
         <div class="page-content">
             <asp:ContentPlaceHolder ID="MainContent" runat="server" />

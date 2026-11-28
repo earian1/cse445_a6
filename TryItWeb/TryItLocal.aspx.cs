@@ -162,5 +162,60 @@ namespace TryItWeb
             }
             HistoryLiteral.Text = sb.ToString();
         }
+
+        // Adds the entered username and password to Member.xml through AccessControl.AddMember and shows the result (object sender, EventArgs e), returns void.
+        protected void AddMemberButton_Click(object sender, EventArgs e)
+        {
+            AccessErrorLabel.Text = "";
+            try
+            {
+                string error = AccessControl.AddMember(AcUsernameInput.Text, AcPasswordInput.Text);
+                AddMemberLabel.Text = error == "" ? "Member added" : Server.HtmlEncode(error);
+            }
+            catch (Exception ex)
+            {
+                AddMemberLabel.Text = "-";
+                AccessErrorLabel.Text = Server.HtmlEncode("Add failed: " + ex.Message);
+            }
+        }
+
+        // Checks the entered username and password with AccessControl.ValidateMember and shows True or False (object sender, EventArgs e), returns void.
+        protected void ValidateMemberButton_Click(object sender, EventArgs e)
+        {
+            AccessErrorLabel.Text = "";
+            try
+            {
+                bool ok = AccessControl.ValidateMember(AcUsernameInput.Text, AcPasswordInput.Text);
+                ValidateMemberLabel.Text = ok ? "True - credentials are valid" : "False - invalid username or password";
+            }
+            catch (Exception ex)
+            {
+                ValidateMemberLabel.Text = "-";
+                AccessErrorLabel.Text = Server.HtmlEncode("Validate failed: " + ex.Message);
+            }
+        }
+
+        // Reads the salt and hash stored in Member.xml for the entered username with AccessControl.GetMemberRecord and shows them (object sender, EventArgs e), returns void.
+        protected void ShowRecordButton_Click(object sender, EventArgs e)
+        {
+            AccessErrorLabel.Text = "";
+            try
+            {
+                string[] record = AccessControl.GetMemberRecord(AcUsernameInput.Text);
+                if (record == null)
+                {
+                    StoredSaltLabel.Text = "-";
+                    StoredHashLabel.Text = "-";
+                    AccessErrorLabel.Text = "No member with that username in Member.xml.";
+                    return;
+                }
+                StoredSaltLabel.Text = Server.HtmlEncode(record[0]);
+                StoredHashLabel.Text = Server.HtmlEncode(record[1]);
+            }
+            catch (Exception ex)
+            {
+                AccessErrorLabel.Text = Server.HtmlEncode("Read failed: " + ex.Message);
+            }
+        }
     }
 }

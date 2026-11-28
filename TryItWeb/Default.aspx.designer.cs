@@ -13,5 +13,6 @@ namespace TryItWeb
 
     public partial class Default
     {
+        protected global::System.Web.UI.WebControls.Panel DeniedPanel;
     }
 }

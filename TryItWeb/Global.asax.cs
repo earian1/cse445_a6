@@ -1,5 +1,7 @@
 using System;
+using System.Security.Principal;
 using System.Web;
+using System.Web.Security;
 
 namespace TryItWeb
 {
@@ -12,6 +14,29 @@ namespace TryItWeb
             Application["TotalVisits"] = 0;
             Application["ActiveSessions"] = 0;
             Application["LastError"] = null;
+            AccessControl.EnsureFiles();
+        }
+
+        // Rebuilds Context.User from the forms authentication cookie with the role stored in the ticket UserData (object sender, EventArgs e), returns void.
+        protected void Application_AuthenticateRequest(object sender, EventArgs e)
+        {
+            HttpCookie cookie = Context.Request.Cookies[FormsAuthentication.FormsCookieName];
+            if (cookie == null || string.IsNullOrEmpty(cookie.Value))
+                return;
+
+            FormsAuthenticationTicket ticket;
+            try
+            {
+                ticket = FormsAuthentication.Decrypt(cookie.Value);
+            }
+            catch (Exception)
+            {
+                return;
+            }
+            if (ticket == null || ticket.Expired)
+                return;
+
+            Context.User = new GenericPrincipal(new FormsIdentity(ticket), new string[] { ticket.UserData });
         }
 
         // Counts a new visitor by incrementing TotalVisits and ActiveSessions under the application lock (object sender, EventArgs e), returns void.

@@ -229,5 +229,16 @@ namespace TryItWeb
         /// To modify move field declaration from designer file to code-behind file.
         /// </remarks>
         protected global::System.Web.UI.WebControls.Label StateErrorLabel;
+
+        protected global::System.Web.UI.WebControls.TextBox AcUsernameInput;
+        protected global::System.Web.UI.WebControls.TextBox AcPasswordInput;
+        protected global::System.Web.UI.WebControls.Button AddMemberButton;
+        protected global::System.Web.UI.WebControls.Button ValidateMemberButton;
+        protected global::System.Web.UI.WebControls.Button ShowRecordButton;
+        protected global::System.Web.UI.WebControls.Label AddMemberLabel;
+        protected global::System.Web.UI.WebControls.Label ValidateMemberLabel;
+        protected global::System.Web.UI.WebControls.Label StoredSaltLabel;
+        protected global::System.Web.UI.WebControls.Label StoredHashLabel;
+        protected global::System.Web.UI.WebControls.Label AccessErrorLabel;
     }
 }
