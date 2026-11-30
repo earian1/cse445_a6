@@ -81,5 +81,10 @@ namespace TryItWeb
             CaptchaResultLabel.Text = "";
             LoadNewCaptcha();
         }
+
+        public void reset()
+        {
+            Session[VerifiedKey] = false;
+        }
     }
 }

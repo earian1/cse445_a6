@@ -1,4 +1,5 @@
 <%@ Page Title="Log in" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Login.aspx.cs" Inherits="TryItWeb.Login" %>
+<%@ Register src="CaptchaControl.ascx" tagname="Captcha" tagprefix="uc" %>
 <asp:Content ID="Content1" ContentPlaceHolderID="MainContent" runat="server">
     <div class="op-section">
         <h2>Log in</h2>
@@ -18,6 +19,7 @@
             </asp:RadioButtonList>
         </div>
         <asp:Button ID="LoginButton" runat="server" Text="Log in" CssClass="invoke-button" OnClick="LoginButton_Click" />
+        <br />
         <asp:Label ID="ErrorLabel" runat="server" CssClass="error" />
         <p><a href="~/SignUp.aspx" runat="server">New member? Sign up</a></p>
     </div>

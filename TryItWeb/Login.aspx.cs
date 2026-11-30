@@ -7,6 +7,7 @@ namespace TryItWeb
     public partial class Login : System.Web.UI.Page
     {
         // Sends signed-in users to Default.aspx (with denied=1 when bounced from a page) and preselects Staff when the ReturnUrl points to Staff.aspx (object sender, EventArgs e), returns void.
+        
         protected void Page_Load(object sender, EventArgs e)
         {
             string returnUrl = Request.QueryString["ReturnUrl"];
@@ -28,9 +29,12 @@ namespace TryItWeb
             string username = UsernameInput.Text.Trim();
             string password = PasswordInput.Text;
 
+            
             bool valid = role == "Staff"
                 ? AccessControl.ValidateStaff(username, password)
                 : AccessControl.ValidateMember(username, password);
+
+            
             if (!valid)
             {
                 ErrorLabel.Text = "Invalid username or password.";

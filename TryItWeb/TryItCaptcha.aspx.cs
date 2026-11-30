@@ -9,6 +9,7 @@ namespace TryItWeb
 {
     public partial class TryItCaptcha : System.Web.UI.Page
     {
+        bool captcha_verified = false;
         protected void Page_Load(object sender, EventArgs e)
         {
 
@@ -17,6 +18,8 @@ namespace TryItWeb
         protected void StatusButton_Click(object sender, EventArgs e)
         {
             StatusLabel.Text = Captcha1.IsVerified ? "True" : "False";
+            captcha_verified = true;
+            Console.WriteLine(captcha_verified);
         }
     }
 }
