@@ -12,7 +12,7 @@ namespace TryItWeb
        // calls verification services and just checks to see if url entered is valid
         protected void VerifyWsdlButton_Click(object sender, EventArgs e)
         {
-            WsdlErrorLabel.Text = "http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website83/Page3/WsdlVerification.svc";
+            WsdlErrorLabel.Text = "";
             var client = new WsdlVerificationRef.WsdlVerificationClient();
             try
             {

@@ -59,8 +59,15 @@
                     "Correct! Captcha verified." and a wrong one loads a new image.</li>
                 <li>Access control: log in as a member and open <a href="~/Staff.aspx" runat="server">Staff page</a> directly; you are sent to
                     Default with an access message.</li>
-                <li>Hashing is visible: <a href="~/TryItLocal.aspx" runat="server">TryItLocal</a> section 5, add test member
-                    <span class="code-text">test_member</span> / <span class="code-text">secret1</span>, then click Show stored record to see the salt and hash.</li>
+                <li>Hashing and access control: on <a href="~/TryItLocal.aspx" runat="server">TryItLocal</a>, solve the captcha in section 3 and click Verify.
+                    In section 5, add <span class="code-text">test_member</span> / <span class="code-text">secret1</span> (use another test_ name if taken),
+                    click Show stored record, then re-enter the password and click Validate member (True).</li>
+                <li>WSDL Verify: on <a href="~/TryItWsdlVerify.aspx" runat="server">WSDL Verify</a>, the WsHashService URL above shows "Valid WSDL document";
+                    <span class="code-text">https://www.example.com</span> shows "Not a valid WSDL document".</li>
+                <li>Cookie and session: on TryItLocal section 4, enter the same WsHashService URL and click Check and remember; the cookie value and history appear.
+                    Reload from the address bar to see the URL pre-filled. Click Clear cookie and history to reset.</li>
+                <li>Error handler: open <a href="NoSuchPage.aspx">a missing page</a>, return to TryItLocal, and click Refresh in section 2; Last error should show it.</li>
+                <li>Staff functions: logging in as TA tests ValidateStaff and the account created by EnsureFiles. The Staff page tests AddStaff, ListMembers and ListStaff.</li>
             </ul>
         </div>
 

@@ -166,10 +166,16 @@ namespace TryItWeb
         // Adds the entered username and password to Member.xml through AccessControl.AddMember and shows the result (object sender, EventArgs e), returns void.
         protected void AddMemberButton_Click(object sender, EventArgs e)
         {
+            if (!Captcha1.IsVerified)
+            {
+                AddMemberLabel.Text = "Solve the captcha in section 3 and click Verify first.";
+                return;
+            }
             AccessErrorLabel.Text = "";
             try
             {
                 string error = AccessControl.AddMember(AcUsernameInput.Text, AcPasswordInput.Text);
+                if (error == "") Captcha1.reset();
                 AddMemberLabel.Text = error == "" ? "Member added" : Server.HtmlEncode(error);
             }
             catch (Exception ex)
@@ -198,6 +204,13 @@ namespace TryItWeb
         // Reads the salt and hash stored in Member.xml for the entered username with AccessControl.GetMemberRecord and shows them (object sender, EventArgs e), returns void.
         protected void ShowRecordButton_Click(object sender, EventArgs e)
         {
+            if (!AcUsernameInput.Text.Trim().StartsWith("test_", StringComparison.OrdinalIgnoreCase))
+            {
+                StoredSaltLabel.Text = "-";
+                StoredHashLabel.Text = "-";
+                AccessErrorLabel.Text = "Only test_ accounts can be shown.";
+                return;
+            }
             AccessErrorLabel.Text = "";
             try
             {
