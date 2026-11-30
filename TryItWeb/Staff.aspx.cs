@@ -40,5 +40,12 @@ namespace TryItWeb
             StaffList.DataSource = AccessControl.ListStaff();
             StaffList.DataBind();
         }
+
+        //Used to sign out staff account
+        protected void LogoutButton_Click(object sender, EventArgs e)
+        {
+            System.Web.Security.FormsAuthentication.SignOut();
+            Response.Redirect("~/Default.aspx");
+        }
     }
 }

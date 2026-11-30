@@ -51,8 +51,12 @@
                     is opened in a new private window or another browser (a new session).</li>
                 <li>Staff: click Staff page, log in as <span class="code-text">TA</span> / <span class="code-text">Cse445!</span> with Staff selected,
                     add a staff account, and see the member list.</li>
-                <li>Member: use the <a href="~/SignUp.aspx" runat="server">Sign up</a> link, solve the captcha, then log in with Member selected
-                    and open Member page.</li>
+                <li>Member: open <a href="~/SignUp.aspx" runat="server">Sign up</a>, type the captcha and click Verify, then enter
+                    <span class="code-text">demo_member</span> / <span class="code-text">secret123</span> and click Sign Up
+                    (use another name if taken). Log in with Member selected; the Member page shows your username.</li>
+                <li>Sign-up checks: an unverified captcha, an existing username, or a password under 6 characters shows an error.</li>
+                <li>Captcha control: on <a href="~/TryItLocal.aspx" runat="server">TryItLocal</a>, a correct answer shows
+                    "Correct! Captcha verified." and a wrong one loads a new image.</li>
                 <li>Access control: log in as a member and open <a href="~/Staff.aspx" runat="server">Staff page</a> directly; you are sent to
                     Default with an access message.</li>
                 <li>Hashing is visible: <a href="~/TryItLocal.aspx" runat="server">TryItLocal</a> section 5, add test member
@@ -192,6 +196,33 @@
                         <td>Keeps the last 10 WSDL checks (url, result, time) for the current session.</td>
                         <td><a class="tryit-link" href="~/TryItLocal.aspx" runat="server">TryIt</a></td>
                     </tr>
+                    <tr>
+                        <td>Efaz Arian</td>
+                        <td>ASPX page, self-registration (SignUp.aspx)</td>
+                        <td>Sign Up</td>
+                        <td>string username, string password, string captcha answer</td>
+                        <td>redirect or error message</td>
+                        <td>Registers a member after the captcha is verified.</td>
+                        <td><a class="tryit-link" href="~/SignUp.aspx" runat="server">TryIt</a></td>
+                    </tr>
+                    <tr>
+                        <td>Efaz Arian</td>
+                        <td>ASPX page, members only (Member.aspx)</td>
+                        <td>View account</td>
+                        <td>void</td>
+                        <td>page</td>
+                        <td>Shows the signed-in member's username.</td>
+                        <td><a class="tryit-link" href="~/Member.aspx" runat="server">TryIt</a></td>
+                    </tr>
+                    <tr>
+                        <td>ASU Repository (public service)</td>
+                        <td>SOAP (WSDL) service (ImageVerifier)</td>
+                        <td>GetVerifierString / GetImage</td>
+                        <td>string length / string text</td>
+                        <td>string / Stream</td>
+                        <td>Creates captcha text and its image.</td>
+                        <td><a class="tryit-link" href="~/TryItLocal.aspx" runat="server">TryIt</a></td>
+                    </tr>
                 </tbody>
             </table>
         </div>
@@ -286,6 +317,18 @@
                         <td>TryItLocal.aspx, cookie and session state (UserState.cs)</td>
                         <td>A cookie remembers the last WSDL URL checked for 30 days, to pre-fill the textbox on the next visit. Session state keeps the last 10 checks of the current visit. Each check calls the WsdlVerification service.</td>
                         <td>HttpCookie (Expires, HttpOnly), HttpSessionState (InProc, 20 min timeout), WsdlVerification service client</td>
+                    </tr>
+                    <tr>
+                        <td>Efaz Arian</td>
+                        <td>SignUp.aspx, ASPX self-registration page</td>
+                        <td>Takes a username and password, requires a captcha, and creates a member.</td>
+                        <td>CaptchaControl, AccessControl.AddMember, App_Data/Member.xml</td>
+                    </tr>
+                    <tr>
+                        <td>Efaz Arian</td>
+                        <td>Member.aspx, protected ASPX page</td>
+                        <td>Shows account information to signed-in members.</td>
+                        <td>FormsAuthentication, Web.config location rules</td>
                     </tr>
                 </tbody>
             </table>
