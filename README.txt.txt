@@ -6,6 +6,8 @@ How to run
    IIS Express certificate if asked). 
  
 Deployed services (WebStrar site 83)
+- Link to Deployed Site:
+  https://webstrarportal.fulton.asu.edu/sites/website83/Page0/Default.aspx
 - Service 9, REST (WsOperations):
   http://webstrarportal-env.eba-uzcvm8rb.us-west-2.elasticbeanstalk.com/sites/website83/Page1/WsOperations.svc/GetWsOperations?wsdlUrl=...
 - Service 10, SOAP (WsHashService) and the registry (WsdlRegistry):
